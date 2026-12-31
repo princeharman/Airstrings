@@ -278,7 +278,7 @@ function drawString(string, timestamp, draft = false) {
   context.shadowBlur = 0;
   context.strokeStyle = color;
   context.lineWidth = draft ? 1.5 : 2 + flash * 2;
-  context.setLineDash(draft ? [7, 7] : []);
+  context.setLineDash([]);
   context.stroke();
   context.setLineDash([]);
 
@@ -477,6 +477,7 @@ async function startCamera() {
     lastVideoTime = -1;
     latestResult = { landmarks: [] };
     previousTips.clear();
+    stage.classList.add("is-live");
     cameraLabel.textContent = "CAMERA LIVE";
     cameraToggle.classList.add("is-live");
     cameraButtonLabel.textContent = "Stop camera";
@@ -514,6 +515,7 @@ function stopCamera() {
   cameraToggle.classList.remove("is-live");
   cameraButtonLabel.textContent = "Start camera";
   emptyState.hidden = false;
+  stage.classList.remove("is-live");
   gestureHint.textContent = "PINCH WITH BOTH HANDS TO DRAW A STRING";
   inferenceReadout.textContent = "—";
   drawFrame(latestResult, performance.now());
