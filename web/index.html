@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play a virtual string instrument with your hands and webcam."
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>AirStrings — play the space between</title>
+  </head>
+  <body>
+    <section class="landing-page" id="landing-page" aria-label="AirStrings opening scene">
+      <div class="fullpage-scene" data-us-project="vk1hzSjSWikqgss9k4Z0"></div>
+      <div class="unicorn-scene" data-us-project="aaxCD4RuqlVB1UvJkan8"></div>
+      <div class="cd-shade" aria-hidden="true"></div>
+      <div class="guitar-stage">
+        <div
+          class="guitar-scene"
+          data-us-project="67aP6dzGCh59YqrZys4e"
+          aria-hidden="true"
+        ></div>
+        <button
+          class="guitar-enter"
+          id="enter-instrument"
+          type="button"
+          aria-label="Click the guitar to enter AirStrings"
+        ></button>
+      </div>
+    </section>
+
+    <main class="app-shell" id="instrument-page" hidden>
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="AirStrings home">
+          <span class="wordmark-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          AIRSTRINGS
+        </a>
+        <div class="topbar-note">
+          <span class="live-dot" aria-hidden="true"></span>
+          AN INSTRUMENT IN THE AIR
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">A LITTLE SPACE. A LOT OF SOUND.</p>
+          <h1>Play the <em>invisible.</em></h1>
+          <p class="intro-copy">
+            Pinch to stretch a string into the air. Let go, then swipe through it
+            to make it sing.
+          </p>
+        </div>
+        <div class="scale-chip" aria-label="Musical scale">
+          <span class="scale-dot"></span>
+          C MINOR PENTATONIC
+        </div>
+      </section>
+
+      <section class="instrument-layout" aria-label="AirStrings instrument">
+        <div class="stage-column">
+          <div class="stage-frame" id="stage">
+            <video id="camera" autoplay muted playsinline></video>
+            <canvas id="instrument" aria-label="Live hand tracking and virtual strings"></canvas>
+            <svg class="stage-waveform" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 60 H140 C180 60 180 22 215 22 S250 98 285 98 S320 42 355 60 H435 C470 60 470 10 505 10 S540 110 575 110 S610 48 645 60 H745 C780 60 780 28 815 28 S850 92 885 92 S920 60 960 60 H1000" />
+            </svg>
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <div class="stage-topline">
+              <span class="stage-label">
+                <span class="stage-record-dot"></span>
+                <span id="camera-label">CAMERA OFF</span>
+              </span>
+              <span class="model-badge">
+                <span class="model-icon">✳</span>
+                MEDIAPIPE · 21 LANDMARKS
+              </span>
+            </div>
+            <div class="stage-center-message" id="empty-state">
+              <div class="camera-glyph" aria-hidden="true">
+                <span></span><i></i>
+              </div>
+              <p class="empty-title">Your instrument is waiting</p>
+              <p class="empty-copy">Turn on your camera to begin</p>
+            </div>
+            <div class="stage-bottomline">
+              <span id="gesture-hint">PINCH WITH BOTH HANDS TO DRAW A STRING</span>
+              <span class="fps-readout"><b id="inference-time">—</b> MS / FRAME</span>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <button class="camera-button interactive-hover-button" id="camera-toggle" type="button">
+              <span class="button-camera-icon" aria-hidden="true"></span>
+              <span id="camera-button-label">Start camera</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="sound-button interactive-hover-button" id="sound-toggle" type="button" aria-pressed="false">
+              <span class="sound-icon" aria-hidden="true">♫</span>
+              <span id="sound-label">Sound on</span>
+            </button>
+            <p class="privacy-note"><span aria-hidden="true">◉</span> Video stays on this device</p>
+          </div>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </div>
+
+        <aside class="guide-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">HOW TO PLAY</span>
+            <span class="step-count">01 — 03</span>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-number">01</span>
+              <div class="step-content">
+                <h2>Make a string</h2>
+                <p>Pinch your thumb and index finger on both hands.</p>
+              </div>
+              <span class="step-symbol pinch-symbol" aria-hidden="true">⌁</span>
+            </li>
+            <li class="step">
+              <span class="step-number">02</span>
+              <div class="step-content">
+                <h2>Set the note</h2>
+                <p>Spread your hands apart. Longer strings play lower.</p>
+              </div>
+              <span class="step-symbol length-symbol" aria-hidden="true">↔</span>
+            </li>
+            <li class="step">
+              <span class="step-number">03</span>
+              <div class="step-content">
+                <h2>Play it</h2>
+                <p>Release and swipe to play. Hold both palms open to clear all strings.</p>
+              </div>
+              <span class="step-symbol play-symbol" aria-hidden="true">⌁</span>
+            </li>
+          </ol>
+
+          <div class="sound-card">
+            <div class="sound-card-top">
+              <span class="sound-card-icon" aria-hidden="true">〰</span>
+              <span class="sound-card-label">STRING RESONANCE</span>
+            </div>
+            <div class="sound-wave" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="sound-card-bottom">
+              <span>KARPLUS–STRONG SYNTHESIS</span>
+              <span>1983</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <span>24 NOTES <b>·</b> 5-TONE SCALE <b>·</b> NO SAMPLES</span>
+        <span class="footer-right">MADE FOR THE SPACE BETWEEN</span>
+      </footer>
+    </main>
+    <script type="text/javascript">
+      !function() {
+        var u = window.UnicornStudio;
+        if (u && u.init) {
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function() { u.init(); });
+          } else {
+            u.init();
+          }
+        } else {
+          window.UnicornStudio = { isInitialized: false };
+          var i = document.createElement("script");
+          i.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.6.6/dist/unicornStudio.umd.js";
+          i.onload = function() {
+            if (document.readyState === "loading") {
+              document.addEventListener("DOMContentLoaded", function() { UnicornStudio.init(); });
+            } else {
+              UnicornStudio.init();
+            }
+          };
+          (document.head || document.body).appendChild(i);
+        }
+      }();
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
